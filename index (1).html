@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ميديا هَب | LYNX — وكالة تسويق وصناعة محتوى</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        en: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brandYellow: '#F2D20E',
+                        deepNavy: '#0A1633',
+                        navyLight: '#12224A',
+                        popPink: '#E84C72',
+                        brandTeal: '#1EA896',
+                    },
+                    boxShadow: {
+                        'pop-yellow': '6px 6px 0px #F2D20E',
+                        'pop-pink': '6px 6px 0px #E84C72',
+                        'pop-teal': '6px 6px 0px #1EA896',
+                        'pop-navy': '6px 6px 0px #0A1633',
+                        'pop-sm': '4px 4px 0px #0A1633',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0A1633;
+            color: #FFFFFF;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-en { font-family: 'Poppins', sans-serif; }
+
+        /* Retro Halftone Dot Pattern inspired by the Logo */
+        .bg-halftone {
+            background-image: radial-gradient(rgba(242, 210, 14, 0.16) 1.5px, transparent 1.5px);
+            background-size: 20px 20px;
+        }
+        .bg-halftone-dark {
+            background-image: radial-gradient(rgba(10, 22, 51, 0.14) 1.5px, transparent 1.5px);
+            background-size: 16px 16px;
+        }
+
+        /* Subtle Paper Texture / Grain Feel */
+        .paper-texture {
+            background-image:
+                linear-gradient(120deg, rgba(255,255,255,0.03) 0%, transparent 40%, rgba(255,255,255,0.02) 100%),
+                radial-gradient(rgba(255,255,255,0.04) 1px, transparent 0);
+            background-size: 100% 100%, 26px 26px;
+        }
+
+        /* Infinite Dual Marquee Animations */
+        @keyframes marquee-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes marquee-right {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .marquee-wrapper {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            position: relative;
+            direction: ltr; /* Lock track direction for seamless infinite math */
+        }
+
+        .marquee-wrapper::before,
+        .marquee-wrapper::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 8vw;
+            max-width: 110px;
+            z-index: 20;
+            pointer-events: none;
+        }
+        .marquee-wrapper::before {
+            left: 0;
+            background: linear-gradient(to right, #0A1633 0%, transparent 100%);
+        }
+        .marquee-wrapper::after {
+            right: 0;
+            background: linear-gradient(to left, #0A1633 0%, transparent 100%);
+        }
+
+        .marquee-track-left {
+            display: flex;
+            width: max-content;
+            animation: marquee-left 34s linear infinite;
+        }
+        .marquee-track-right {
+            display: flex;
+            width: max-content;
+            animation: marquee-right 38s linear infinite;
+        }
+
+        .marquee-wrapper:hover .marquee-track-left,
+        .marquee-wrapper:hover .marquee-track-right {
+            animation-play-state: paused;
+        }
+
+        /* Floating Collage Animations in Hero */
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px) rotate(-6deg); }
+            50% { transform: translateY(-14px) rotate(-4deg); }
+        }
+        @keyframes float-mid {
+            0%, 100% { transform: translateY(0px) rotate(2deg); }
+            50% { transform: translateY(-10px) rotate(0deg); }
+        }
+        @keyframes float-fast {
+            0%, 100% { transform: translateY(0px) rotate(7deg); }
+            50% { transform: translateY(-16px) rotate(9deg); }
+        }
+        .float-1 { animation: float-slow 5.5s ease-in-out infinite; }
+        .float-2 { animation: float-mid 4.8s ease-in-out infinite; }
+        .float-3 { animation: float-fast 6s ease-in-out infinite; }
+
+        /* Filter Pill Active State */
+        .filter-btn.active {
+            background-color: #F2D20E;
+            color: #0A1633;
+            border-color: #0A1633;
+            box-shadow: 4px 4px 0px #E84C72;
+        }
+
+        /* Toast Notification */
+        @keyframes slide-up {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .toast-enter { animation: slide-up 0.25s ease-out forwards; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A1633; }
+        ::-webkit-scrollbar-thumb { background: #F2D20E; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #E84C72; }
+    </style>
+</head>
+<body class="bg-deepNavy text-white antialiased selection:bg-brandYellow selection:text-deepNavy">
+
+    <!-- Top Sticky Navbar -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-deepNavy/85 backdrop-blur-xl border-b-2 border-brandYellow/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Brand Logo Image -->
+            <a href="#hero" class="flex items-center gap-3 group shrink-0">
+                <div class="relative h-12 w-12 sm:h-14 sm:w-14 rounded-xl bg-brandYellow border-2 border-deepNavy shadow-pop-pink overflow-hidden group-hover:-translate-y-0.5 transition-transform flex items-center justify-center">
+                    <img src="IMG_9658.JPG" alt="ميديا هَب | LYNX" class="brand-logo-img w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="hidden items-center justify-center w-full h-full font-black text-deepNavy text-xs text-center leading-tight px-1">ميديا<br>هَب</span>
+                </div>
+                <div class="hidden sm:flex flex-col leading-tight">
+                    <span class="font-black text-base text-brandYellow">ميديا هَب</span>
+                    <span class="font-en font-extrabold text-[10px] tracking-[0.2em] text-white/75">LYNX AGENCY</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-white/85">
+                <a href="#hero" class="hover:text-brandYellow transition-colors">الرئيسية</a>
+                <a href="#reels" class="hover:text-brandYellow transition-colors">شريط الريلز</a>
+                <a href="#work" class="hover:text-brandYellow transition-colors">أعمالنا</a>
+                <a href="#services" class="hover:text-brandYellow transition-colors">خدماتنا</a>
+                <a href="#contact" class="hover:text-brandYellow transition-colors">تواصل معنا</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2.5">
+                
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="القائمة" class="lg:hidden p-2 rounded-xl border-2 border-white/20 text-white hover:border-brandYellow hover:text-brandYellow transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navyLight border-b-2 border-brandYellow/30 px-6 py-4 space-y-3 font-bold text-sm">
+            <a href="#hero" class="block py-1 hover:text-brandYellow mobile-link">الرئيسية</a>
+            <a href="#reels" class="block py-1 hover:text-brandYellow mobile-link">شريط الريلز</a>
+            <a href="#work" class="block py-1 hover:text-brandYellow mobile-link">أعمالنا</a>
+            <a href="#services" class="block py-1 hover:text-brandYellow mobile-link">خدماتنا</a>
+            <a href="#contact" class="block py-1 hover:text-brandYellow mobile-link">تواصل معنا</a>
+        </div>
+    </header>
+
+    <!-- Creative Hero Section (Split RTL Layout) -->
+    <section id="hero" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 bg-halftone paper-texture overflow-hidden">
+        <!-- Pop-Art Decorative Shapes -->
+        <svg class="hidden md:block absolute top-28 left-10 w-16 h-16 text-brandTeal opacity-80" viewBox="0 0 100 100" fill="currentColor">
+            <polygon points="50,10 90,90 10,90"/>
+        </svg>
+        <svg class="hidden md:block absolute bottom-16 right-8 w-20 h-20 text-popPink opacity-70 rotate-12" viewBox="0 0 100 100" fill="currentColor">
+            <polygon points="10,20 90,50 20,90"/>
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
+            <!-- Right Side: Headline & CTAs -->
+            <div class="lg:col-span-6 text-right">
+                <div class="inline-flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-brandYellow border-2 border-deepNavy shadow-pop-teal overflow-hidden shrink-0 flex items-center justify-center">
+                        <img src="IMG_9658.JPG" alt="ميديا هَب | LYNX" class="brand-logo-img w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <span class="hidden items-center justify-center w-full h-full font-black text-deepNavy text-[10px]">★</span>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-popPink text-white font-bold text-xs sm:text-sm shadow-pop-navy border-2 border-deepNavy">
+                        <span class="w-2 h-2 rounded-full bg-brandYellow animate-ping"></span>
+                        <span>وكالة تسويق وصناعة محتوى · Pop-Art Creative</span>
+                    </div>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl xl:text-6xl font-black leading-[1.2] mb-6">
+                    نصنع محتوى
+                    <span class="inline-block px-3 py-1 bg-brandYellow text-deepNavy rounded-xl border-2 border-deepNavy shadow-pop-pink -rotate-1 my-1">
+                        يوقف السكرول
+                    </span>
+                    <br>ويحقق مبيعات حقيقية!
+                </h1>
+
+                <p class="text-white/80 text-base sm:text-lg leading-relaxed mb-9 max-w-xl font-medium">
+                    في <strong class="text-brandYellow">ميديا هَب | LYNX</strong> ندمج الإبداع البصري مع استراتيجيات الأداء: إدارة حسابات السوشيال ميديا، تصوير ومونتاج الريلز والـ UGC، الإعلانات الممولة، وبناء الهوية البصرية.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                    <a href="#reels" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-brandYellow text-deepNavy font-black text-base border-2 border-deepNavy shadow-pop-pink hover:-translate-y-1 transition-all active:translate-y-0">
+                        <span>شاهد أعمالنا</span>
+                        <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-transparent text-white font-extrabold text-base border-2 border-brandYellow/70 hover:bg-brandYellow/10 hover:border-brandYellow transition-all">
+                        احجز استشارة مجانية
+                    </a>
+                </div>
+
+                <!-- Mini Stats Strip -->
+                <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-white/15 max-w-lg">
+                    <div>
+                        <div class="font-en text-2xl sm:text-3xl font-black text-brandYellow">+15M</div>
+                        <div class="text-xs text-white/65 font-semibold mt-0.5">مشاهدة ريلز</div>
+                    </div>
+                    <div>
+                        <div class="font-en text-2xl sm:text-3xl font-black text-brandTeal">+90</div>
+                        <div class="text-xs text-white/65 font-semibold mt-0.5">شريك نجاح</div>
+                    </div>
+                    <div>
+                        <div class="font-en text-2xl sm:text-3xl font-black text-popPink">4.6x</div>
+                        <div class="text-xs text-white/65 font-semibold mt-0.5">متوسط ROAS</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Left Side: Creative Floating Collage of 3 Tilted Reel Cards -->
+            <div id="hero-collage" class="lg:col-span-6 relative h-[420px] sm:h-[490px] flex items-center justify-center select-none cursor-grab active:cursor-grabbing">
+                <!-- Background Star echoing the logo -->
+                <svg id="hero-bg-star" class="absolute w-72 h-72 sm:w-96 sm:h-96 text-brandYellow/15 -rotate-12 pointer-events-none transition-transform duration-150 ease-out" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+
+                <!-- Floating Reel 1 (Left Tilted) -->
+                <div id="hero-card-1" class="absolute left-2 sm:left-8 top-10 w-[145px] sm:w-[175px] aspect-[9/16] rounded-3xl border-4 border-brandTeal bg-navyLight shadow-pop-navy overflow-hidden will-change-transform transition-transform duration-150 ease-out">
+                    <img src="https://placehold.co/360x640/1EA896/0A1633?text=REELS+UGC" onerror="this.style.display='none'" alt="UGC Reel" class="w-full h-full object-cover opacity-90 pointer-events-none">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepNavy via-transparent to-transparent"></div>
+                    <div class="absolute bottom-3 inset-x-3">
+                        <span class="px-2 py-0.5 rounded-full bg-brandYellow text-deepNavy text-[10px] font-black">UGC</span>
+                        <p class="text-xs font-extrabold mt-1">بينز ستور</p>
+                    </div>
+                </div>
+
+                <!-- Floating Reel 3 (Right Tilted) -->
+                <div id="hero-card-3" class="absolute right-2 sm:right-8 bottom-6 w-[145px] sm:w-[175px] aspect-[9/16] rounded-3xl border-4 border-popPink bg-navyLight shadow-pop-navy overflow-hidden will-change-transform transition-transform duration-150 ease-out">
+                    <img src="https://placehold.co/360x640/E84C72/FFFFFF?text=ADS+CAMPAIGN" onerror="this.style.display='none'" alt="Ads Reel" class="w-full h-full object-cover opacity-90 pointer-events-none">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepNavy via-transparent to-transparent"></div>
+                    <div class="absolute bottom-3 inset-x-3">
+                        <span class="px-2 py-0.5 rounded-full bg-white text-deepNavy text-[10px] font-black">ADS</span>
+                        <p class="text-xs font-extrabold mt-1">بلاي كينج دوم</p>
+                    </div>
+                </div>
+
+                <!-- Floating Reel 2 (Center Focal Mobile Frame) -->
+                <div id="hero-card-2" class="relative z-10 w-[180px] sm:w-[215px] aspect-[9/16] rounded-[2rem] border-4 border-brandYellow bg-deepNavy shadow-pop-pink overflow-hidden will-change-transform transition-transform duration-150 ease-out">
+                    <img src="https://placehold.co/400x710/0A1633/F2D20E?text=MEDIA+HUB+LYNX" onerror="this.style.display='none'" alt="Media Hub Reel" class="w-full h-full object-cover pointer-events-none">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepNavy via-deepNavy/20 to-transparent"></div>
+                    <!-- Top Phone Notch -->
+                    <div class="absolute top-2.5 left-1/2 -translate-x-1/2 w-14 h-3 rounded-full bg-deepNavy/90 border border-white/15"></div>
+                    <!-- Center Play Badge -->
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-14 h-14 rounded-full bg-brandYellow text-deepNavy border-2 border-deepNavy shadow-pop-navy flex items-center justify-center">
+                            <svg class="w-6 h-6 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-4 inset-x-4 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-black text-brandYellow">ديار الغد</p>
+                            <p class="text-[10px] text-white/80 font-en">+1.4M Views</p>
+                        </div>
+                        <span class="w-7 h-7 rounded-full bg-popPink text-white flex items-center justify-center text-xs font-black">★</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dual Infinite Auto-Scrolling Video/Reels Marquee -->
+    <section id="reels" class="py-16 sm:py-24 border-t-4 border-brandYellow bg-deepNavy overflow-hidden">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+                <span class="inline-block px-3 py-1 rounded-lg bg-brandTeal text-deepNavy font-en text-xs font-extrabold tracking-widest uppercase mb-3 shadow-pop-navy">
+                    AUTO-SCROLLING SHOWREEL
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black">رول الأعمال المتحرك</h2>
+            </div>
+            <p class="text-sm text-white/75 max-w-md font-medium">
+                يتحرك الشريط تلقائياً — مرّر الماوس للتوقف المؤقت أو اضغط على أي فيديو لمشاهدته. يمكنك إضافة فيديوهات جديدة من .
+            </p>
+        </div>
+
+        <!-- Row 1: Right-to-Left -->
+        <div class="marquee-wrapper mb-6">
+            <div id="reel-track-1" class="marquee-track-left gap-5 pr-5"></div>
+        </div>
+
+        <!-- Row 2: Left-to-Right -->
+        <div class="marquee-wrapper">
+            <div id="reel-track-2" class="marquee-track-right gap-5 pr-5"></div>
+        </div>
+    </section>
+
+    <!-- Filterable Portfolio Gallery -->
+    <section id="work" class="py-20 sm:py-28 bg-brandYellow text-deepNavy bg-halftone-dark border-t-4 border-deepNavy">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-lg bg-deepNavy text-brandYellow font-en text-xs font-extrabold tracking-widest uppercase mb-3 shadow-pop-pink">
+                        OUR PORTFOLIO
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-black">معرض الأعمال</h2>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap gap-2.5" id="portfolio-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl border-2 border-deepNavy bg-white text-deepNavy text-xs sm:text-sm font-extrabold transition-all">الكل</button>
+                    <button data-filter="كافيهات" class="filter-btn px-4 py-2 rounded-xl border-2 border-deepNavy bg-white/80 text-deepNavy text-xs sm:text-sm font-extrabold hover:bg-white transition-all">كافيهات</button>
+                    <button data-filter="مطاعم وأكل" class="filter-btn px-4 py-2 rounded-xl border-2 border-deepNavy bg-white/80 text-deepNavy text-xs sm:text-sm font-extrabold hover:bg-white transition-all">مطاعم وأكل</button>
+                    <button data-filter="حلاقة" class="filter-btn px-4 py-2 rounded-xl border-2 border-deepNavy bg-white/80 text-deepNavy text-xs sm:text-sm font-extrabold hover:bg-white transition-all">حلاقة</button>
+                    <button data-filter="عقارات وتشطيبات" class="filter-btn px-4 py-2 rounded-xl border-2 border-deepNavy bg-white/80 text-deepNavy text-xs sm:text-sm font-extrabold hover:bg-white transition-all">عقارات وتشطيبات</button>
+                    <button data-filter="عطور" class="filter-btn px-4 py-2 rounded-xl border-2 border-deepNavy bg-white/80 text-deepNavy text-xs sm:text-sm font-extrabold hover:bg-white transition-all">عطور</button>
+                    <button data-filter="عربيات" class="filter-btn px-4 py-2 rounded-xl border-2 border-deepNavy bg-white/80 text-deepNavy text-xs sm:text-sm font-extrabold hover:bg-white transition-all">عربيات</button>
+                </div>
+            </div>
+
+            <!-- Grid -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 sm:py-28 bg-deepNavy paper-texture border-t-4 border-popPink">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="max-w-2xl mb-14">
+                <span class="inline-block px-3 py-1 rounded-lg bg-popPink text-white font-en text-xs font-extrabold tracking-widest uppercase mb-3 shadow-pop-yellow">
+                    SERVICES
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black mb-3">خدماتنا التسويقية والإبداعية</h2>
+                <p class="text-white/75 text-base font-medium">كل اللي علامتك التجارية محتاجاه عشان تسيطر على السوشيال ميديا وتضاعف مبيعاتها.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                <div class="p-8 rounded-3xl bg-navyLight border-2 border-brandYellow shadow-pop-yellow hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-brandYellow text-deepNavy flex items-center justify-center font-black text-xl mb-5 border-2 border-deepNavy">01</div>
+                    <h3 class="text-2xl font-black mb-3">صناعة المحتوى والريلز</h3>
+                    <p class="text-white/75 text-sm leading-relaxed font-medium">تصوير ومونتاج احترافي لفيديوهات الريلز والتيك توك والـ UGC بأفكار مبتكرة وخطاف بصري (Hook) يضمن أعلى مشاهدة.</p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-navyLight border-2 border-brandTeal shadow-pop-teal hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-brandTeal text-deepNavy flex items-center justify-center font-black text-xl mb-5 border-2 border-deepNavy">02</div>
+                    <h3 class="text-2xl font-black mb-3">إدارة السوشيال ميديا</h3>
+                    <p class="text-white/75 text-sm leading-relaxed font-medium">خطة محتوى شهرية، كتابة إبداعية، جدولة النشر، والرد على العملاء لبناء مجتمع وفي حول علامتك التجارية.</p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-navyLight border-2 border-popPink shadow-pop-pink hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-popPink text-white flex items-center justify-center font-black text-xl mb-5 border-2 border-deepNavy">03</div>
+                    <h3 class="text-2xl font-black mb-3">الإعلانات الممولة (Media Buying)</h3>
+                    <p class="text-white/75 text-sm leading-relaxed font-medium">إدارة وتحسين الحملات الإعلانية على Meta و TikTok و Google Ads بأسلوب يعتمد على البيانات لتحقيق أعلى عائد مبيعات.</p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-navyLight border-2 border-white/80 shadow-[6px_6px_0px_#F2D20E] hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-deepNavy flex items-center justify-center font-black text-xl mb-5 border-2 border-deepNavy">04</div>
+                    <h3 class="text-2xl font-black mb-3">الهوية البصرية والتصميم</h3>
+                    <p class="text-white/75 text-sm leading-relaxed font-medium">تصميم الشعارات والهويات البصرية الكاملة وقوالب السوشيال ميديا الجريئة التي تميز مشروعك عن المنافسين.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA & Footer -->
+    <footer id="contact" class="py-20 bg-deepNavy border-t-4 border-brandTeal">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="rounded-3xl bg-brandYellow text-deepNavy border-4 border-deepNavy shadow-pop-pink p-8 sm:p-14 text-center relative overflow-hidden bg-halftone-dark">
+                <h2 class="text-3xl sm:text-5xl font-black mb-4">جاهز تخلي براندك يتشاف؟</h2>
+                <p class="text-deepNavy/85 text-base sm:text-lg font-bold max-w-2xl mx-auto mb-8">
+                    تواصل مع فريق <span class="underline">ميديا هَب | LYNX</span> دلوقتي وخلينا نبدأ أول حملة ليك.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="https://wa.me/201035550011" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-deepNavy text-brandYellow font-black text-base shadow-pop-teal hover:-translate-y-0.5 transition-transform">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                        <span>تواصل عبر واتساب</span>
+                    </a>
+                    <a href="mailto:hello@mediahublynx.com" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-white text-deepNavy font-en font-bold text-sm border-2 border-deepNavy hover:bg-deepNavy hover:text-white transition-colors">
+                        hello@mediahublynx.com
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm font-semibold text-white/70">
+                <div class="flex items-center gap-3 text-brandYellow font-black">
+                    <div class="w-10 h-10 rounded-xl bg-brandYellow border-2 border-deepNavy shadow-pop-pink overflow-hidden flex items-center justify-center">
+                        <img src="IMG_9658.JPG" alt="ميديا هَب | LYNX" class="brand-logo-img w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <span class="hidden items-center justify-center w-full h-full font-black text-deepNavy text-xs">★</span>
+                    </div>
+                    <span>ميديا هَب | LYNX</span>
+                </div>
+                <div class="flex items-center gap-5 font-en text-xs uppercase tracking-wider">
+                    <a href="#" class="hover:text-brandYellow transition-colors">Instagram</a>
+                    <a href="#" class="hover:text-popPink transition-colors">TikTok</a>
+                    <a href="#" class="hover:text-brandTeal transition-colors">Facebook</a>
+                </div>
+                <p class="text-xs">© 2026 ميديا هَب | LYNX. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video / Portfolio Lightbox Modal -->
+    <div id="video-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-deepNavy/95 backdrop-blur-lg p-4">
+        <button onclick="closeVideoModal()" aria-label="إغلاق" class="absolute top-5 left-5 w-11 h-11 rounded-full bg-brandYellow text-deepNavy border-2 border-deepNavy font-black flex items-center justify-center shadow-pop-pink hover:scale-105 transition-transform">
+            ✕
+        </button>
+        <div class="w-full max-w-4xl bg-navyLight border-4 border-brandYellow rounded-3xl p-4 sm:p-6 shadow-pop-pink grid grid-cols-1 md:grid-cols-12 gap-6 max-h-[90vh] overflow-y-auto">
+            <!-- Media Player Area -->
+            <div id="modal-media-container" class="md:col-span-7 aspect-video md:aspect-[9/14] max-h-[65vh] mx-auto w-full rounded-2xl overflow-hidden bg-deepNavy border-2 border-white/15 flex items-center justify-center"></div>
+            <!-- Info Area -->
+            <div class="md:col-span-5 flex flex-col justify-center space-y-4">
+                <span id="modal-cat" class="inline-block w-fit px-3 py-1 rounded-full bg-popPink text-white text-xs font-extrabold"></span>
+                <h3 id="modal-title" class="text-2xl sm:text-3xl font-black text-brandYellow leading-snug"></h3>
+                <p id="modal-client" class="text-sm font-bold text-white/80"></p>
+                <div class="pt-4 border-t border-white/15">
+                    <a href="#contact" onclick="closeVideoModal()" class="inline-flex w-full items-center justify-center px-6 py-3.5 rounded-xl bg-brandYellow text-deepNavy font-black text-sm border-2 border-deepNavy shadow-pop-teal hover:-translate-y-0.5 transition-transform">
+                        اطلب عمل مشابه لعلامتك
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Storage Key (Ready to be swapped with Firebase Firestore collection calls later)
+        const STORAGE_KEY = 'media_hub_lynx_portfolio_v1';
+
+        // Default Portfolio & Reels Data
+        const DEFAULT_ITEMS = [
+ {
+  "id": "1",
+  "title": "ريلز — كشري وصايا",
+  "client": "كشري وصايا",
+  "category": "مطاعم وأكل",
+  "videoUrl": "https://www.facebook.com/share/r/1Diyk8Srqe/",
+  "thumbUrl": "",
+  "showInMarquee": true,
+  "views": "+10M"
+ },
+ {
+  "id": "2",
+  "title": "ريلز — Oukka Cafe",
+  "client": "Oukka Cafe",
+  "category": "كافيهات",
+  "videoUrl": "https://www.instagram.com/reel/DAlK0R-sstC/",
+  "thumbUrl": "",
+  "showInMarquee": true,
+  "views": "REEL"
+ },
+ {
+  "id": "3",
+  "title": "ريلز — 30 and Cup",
+  "client": "30 and Cup",
+  "category": "كافيهات",
+  "videoUrl": "https://www.instagram.com/reel/C5nye_JKWtV/",
+  "thumbUrl": "",
+  "showInMarquee": true,
+  "views": "REEL"
+ },
+ {
+  "id": "4",
+  "title": "ريلز — Aylin",
+  "client": "Aylin",
+  "category": "كافيهات",
+  "videoUrl": "https://www.instagram.com/reel/Dew89q2lFNJ/",
+  "thumbUrl": "",
+  "showInMarquee": true,
+  "views": "REEL"
+ },
+ {
+  "id": "5",
+  "title": "ريلز — Hydra Cafe",
+  "client": "Hydra Cafe",
+  "category": "كافيهات",
+  "videoUrl": "https://www.instagram.com/reel/Dfo2W04qmws/",
+  "thumbUrl": "",
+  "showInMarquee": true,
+  "views": "REEL"
+ },
+ {
+  "id": "6",
+  "title": "ريلز — حسن شاهين الحلاق",
+  "client": "حسن شاهين الحلاق",
+  "category": "حلاقة",
+  "videoUrl": "https://www.instagram.com/reel/DfJCk91oYse/",
+  "thumbUrl": "",
+  "showInMarquee": true,
+  "views": "REEL"
+ },
+ {
+  "id": "7",
+  "title": "ريلز — سمارت باربر",
+  "client": "سمارت باربر",
+  "category": "حلاقة",
+  "videoUrl": "https://www.instagram.com/reel/DR2l3raESnC/",
+  "thumbUrl": "",
+  "showInMarquee": true,
+  "views": "REEL"
+ },
+ {
+  "id": "8",
+  "title": "ريلز — شركة الصرح",
+  "client": "شركة الصرح",
+  "category": "عقارات وتشطيبات",
+  "videoUrl": "https://www.instagram.com/reel/DXJr7ASkjx3/",
+  "thumbUrl": "",
+  "showInMarquee": true,
+  "views": "REEL"
+ },
+ {
+  "id": "9",
+  "title": "ريلز — ديار الغد للمقاولات",
+  "client": "ديار الغد للمقاولات",
+  "category": "عقارات وتشطيبات",
+  "videoUrl": "https://www.instagram.com/reel/DdetmcjgcnA/",
+  "thumbUrl": "",
+  "showInMarquee": true,
+  "views": "REEL"
+ },
+ {
+  "id": "10",
+  "title": "ريلز — الدمرداش للتشطيبات والديكور",
+  "client": "الدمرداش للتشطيبات والديكور",
+  "category": "عقارات وتشطيبات",
+  "videoUrl": "https://www.instagram.com/reel/DcZWeQZslhv/",
+  "thumbUrl": "",
+  "showInMarquee": true,
+  "views": "REEL"
+ },
+ {
+  "id": "11",
+  "title": "ريلز — Scent Timeless",
+  "client": "Scent Timeless",
+  "category": "عطور",
+  "videoUrl": "https://www.instagram.com/reel/DQrISIFjCz9/",
+  "thumbUrl": "",
+  "showInMarquee": true,
+  "views": "REEL"
+ },
+ {
+  "id": "12",
+  "title": "ريلز — البطل الروماني جنوط وسيارات",
+  "client": "البطل الروماني جنوط وسيارات",
+  "category": "عربيات",
+  "videoUrl": "https://www.instagram.com/reel/DeAH-sUIMzv/",
+  "thumbUrl": "",
+  "showInMarquee": true,
+  "views": "REEL"
+ },
+ {
+  "id": "13",
+  "title": "ريلز — البزار كار",
+  "client": "البزار كار",
+  "category": "عربيات",
+  "videoUrl": "https://www.facebook.com/share/r/198pM8djCX/",
+  "thumbUrl": "",
+  "showInMarquee": true,
+  "views": "REEL"
+ },
+ {
+  "id": "14",
+  "title": "ريلز — أوتو الجراج",
+  "client": "أوتو الجراج",
+  "category": "عربيات",
+  "videoUrl": "https://www.facebook.com/share/v/1EZx3Egomc/",
+  "thumbUrl": "",
+  "showInMarquee": true,
+  "views": "REEL"
+ },
+ {
+  "id": "15",
+  "title": "ريلز — Elromany Auto",
+  "client": "Elromany Auto",
+  "category": "عربيات",
+  "videoUrl": "https://www.facebook.com/share/r/155XwpRKLnr/",
+  "thumbUrl": "",
+  "showInMarquee": true,
+  "views": "REEL"
+ },
+ {
+  "id": "16",
+  "title": "ريلز — جزارة لحمة في لحمة",
+  "client": "جزارة لحمة في لحمة",
+  "category": "مطاعم وأكل",
+  "videoUrl": "https://www.facebook.com/share/r/19vT15pyrS/",
+  "thumbUrl": "",
+  "showInMarquee": true,
+  "views": "REEL"
+ }
+];
+        // صورة غلاف تلقائية. لو عندك صورة، حط اسم الملف في thumbUrl
+        DEFAULT_ITEMS.forEach((i, n) => {
+            if (i.thumbUrl) return;
+            const c = ['#12224A', '#E84C72', '#1EA896'][n % 3];
+            i.thumbUrl = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="710"><rect width="400" height="710" fill="${c}"/><text x="200" y="470" fill="#fff" font-size="30" font-weight="bold" font-family="sans-serif" text-anchor="middle">${i.client}</text></svg>`);
+        });
+
+        // Load Data
+        function getItems() { return DEFAULT_ITEMS; }
+
+        let currentFilter = 'all';
+
+        // Helper: Convert YouTube / Vimeo links to embeddable iframe
+        function getEmbedHtml(url, fallbackThumb, title) {
+            if (url && /instagram\.com|facebook\.com/.test(url)) {
+                const n = DEFAULT_ITEMS.findIndex(i => i.videoUrl === url) + 1;
+                return `<div class="w-full h-full flex flex-col bg-black"><video class="w-full flex-1 min-h-0" src="videos/${n}.mp4" controls autoplay playsinline onerror="this.outerHTML='<p class=&quot;flex-1 grid place-items-center text-white font-bold&quot;>الفيديو لسه متضافش</p>'"></video><a class="block text-center py-2 bg-brandYellow text-deepNavy font-black" href="${url}" target="_blank" rel="noopener">البوست الأصلي</a></div>`;
+            }
+            if (url) {
+                // YouTube / Shorts
+                const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+                if (ytMatch) {
+                    return `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1" title="${title}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+                }
+                // Vimeo
+                const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+                if (vimeoMatch) {
+                    return `<iframe class="w-full h-full" src="https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+                }
+                // Direct MP4
+                if (url.toLowerCase().endsWith('.mp4')) {
+                    return `<video class="w-full h-full object-cover" src="${url}" controls autoplay playsinline></video>`;
+                }
+            }
+            const imgSrc = fallbackThumb || 'https://placehold.co/400x710/0A1633/F2D20E?text=MEDIA+HUB';
+            return `<img src="${imgSrc}" alt="${title}" class="w-full h-full object-cover">`;
+        }
+
+        // Render Auto-Scrolling Dual Marquee
+        function renderMarquee() {
+            const items = getItems().filter(i => i.showInMarquee);
+            const source = items.length ? items : DEFAULT_ITEMS;
+
+            const cardHtml = (item) => `
+                <article onclick="openVideoModal('${item.id}')" class="group relative w-[210px] sm:w-[240px] aspect-[9/16] shrink-0 rounded-3xl border-4 border-brandYellow/80 hover:border-popPink bg-navyLight overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 shadow-pop-navy">
+                    <img src="${item.thumbUrl || 'https://placehold.co/400x710/0A1633/F2D20E?text=' + encodeURIComponent(item.client)}" onerror="this.src='https://placehold.co/400x710/0A1633/F2D20E?text=MEDIA+HUB'" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepNavy via-deepNavy/25 to-transparent"></div>
+                    <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between" dir="rtl">
+                        <span class="px-2.5 py-0.5 rounded-full bg-brandYellow text-deepNavy text-[10px] font-black">${item.category}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-deepNavy/80 text-white font-en text-[10px] font-bold">${item.views || 'NEW'}</span>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-brandYellow text-deepNavy border-2 border-deepNavy flex items-center justify-center shadow-pop-pink group-hover:scale-110 transition-transform">
+                            <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-3.5 inset-x-3.5 text-right" dir="rtl">
+                        <p class="text-[11px] font-bold text-brandYellow">${item.client}</p>
+                        <h3 class="text-sm font-black text-white leading-snug line-clamp-2">${item.title}</h3>
+                    </div>
+                </article>
+            `;
+
+            // Repeat list to guarantee smooth seamless infinite scrolling
+            const doubled = [...source, ...source, ...source].slice(0, Math.max(source.length * 2, 10));
+            const reversed = [...doubled].reverse();
+            document.getElementById('reel-track-1').innerHTML = doubled.map(cardHtml).join('');
+            document.getElementById('reel-track-2').innerHTML = reversed.map(cardHtml).join('');
+        }
+
+        // Render Filterable Portfolio Grid
+        function renderPortfolio() {
+            const items = getItems();
+            const filtered = currentFilter === 'all' ? items : items.filter(i => i.category === currentFilter);
+            const grid = document.getElementById('portfolio-grid');
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 font-bold text-deepNavy/70">لا توجد أعمال في هذا التصنيف حالياً.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((item, idx) => {
+                const shadowClass = idx % 3 === 0 ? 'shadow-pop-pink' : idx % 3 === 1 ? 'shadow-pop-teal' : 'shadow-pop-navy';
+                return `
+                <article onclick="openVideoModal('${item.id}')" class="group cursor-pointer rounded-3xl bg-deepNavy text-white border-4 border-deepNavy ${shadowClass} overflow-hidden hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[16/10] overflow-hidden bg-navyLight">
+                        <img src="${item.thumbUrl || 'https://placehold.co/600x400/0A1633/F2D20E?text=' + encodeURIComponent(item.client)}" onerror="this.src='https://placehold.co/600x400/0A1633/F2D20E?text=MEDIA+HUB'" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-brandYellow text-deepNavy text-xs font-black border border-deepNavy">${item.category}</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-brandTeal mb-1">${item.client}</p>
+                            <h3 class="text-lg font-black leading-snug group-hover:text-brandYellow transition-colors">${item.title}</h3>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-white/75">
+                            <span>اضغط للمعاينة</span>
+                            <span class="text-brandYellow font-en">${item.views || 'NEW'} ★</span>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function syncAllViews() {
+            renderMarquee();
+            renderPortfolio();
+        }
+
+        // Video Lightbox Modal
+        function openVideoModal(id) {
+            const item = getItems().find(i => i.id === id);
+            if (!item) return;
+            document.getElementById('modal-cat').textContent = item.category;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-client').textContent = `العميل: ${item.client}`;
+            document.getElementById('modal-media-container').innerHTML = getEmbedHtml(item.videoUrl, item.thumbUrl, item.title);
+            const modal = document.getElementById('video-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('video-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('modal-media-container').innerHTML = ''; // stop playing video
+            document.body.style.overflow = '';
+        }
+
+        // Filter Buttons Events
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderPortfolio();
+            });
+        });
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+        });
+
+        // Hero Collage Scroll & Swipe Left/Right Parallax Animation
+        (function initHeroCollageAnimation() {
+            const card1 = document.getElementById('hero-card-1');
+            const card2 = document.getElementById('hero-card-2');
+            const card3 = document.getElementById('hero-card-3');
+            const bgStar = document.getElementById('hero-bg-star');
+            const collage = document.getElementById('hero-collage');
+            if (!card1 || !card2 || !card3 || !collage) return;
+
+            let dragOffsetX = 0;
+            let isDragging = false;
+            let startX = 0;
+
+            function updateCollageTransform() {
+                const scrollY = window.scrollY || 0;
+                const s = Math.min(scrollY, 600);
+                // Scroll moves outer cards apart horizontally (left & right) with dynamic tilt
+                const x1 = -s * 0.22 + dragOffsetX * 0.7;
+                const y1 = s * 0.08;
+                const r1 = -6 - s * 0.025 + dragOffsetX * 0.03;
+
+                const x2 = dragOffsetX;
+                const y2 = -s * 0.07;
+                const r2 = 2 + dragOffsetX * 0.02;
+
+                const x3 = s * 0.22 + dragOffsetX * 0.7;
+                const y3 = s * 0.1;
+                const r3 = 7 + s * 0.025 + dragOffsetX * 0.03;
+
+                card1.style.transform = `translate3d(${x1}px, ${y1}px, 0) rotate(${r1}deg)`;
+                card2.style.transform = `translate3d(${x2}px, ${y2}px, 0) rotate(${r2}deg)`;
+                card3.style.transform = `translate3d(${x3}px, ${y3}px, 0) rotate(${r3}deg)`;
+                if (bgStar) {
+                    bgStar.style.transform = `rotate(${-12 + s * 0.08 + dragOffsetX * 0.1}deg)`;
+                }
+            }
+
+            window.addEventListener('scroll', updateCollageTransform, { passive: true });
+
+            // Touch & Mouse horizontal drag
+            const onStart = (clientX) => {
+                isDragging = true;
+                startX = clientX - dragOffsetX;
+            };
+            const onMove = (clientX) => {
+                if (!isDragging) return;
+                dragOffsetX = Math.max(-140, Math.min(140, clientX - startX));
+                updateCollageTransform();
+            };
+            const onEnd = () => {
+                isDragging = false;
+                dragOffsetX = 0;
+                updateCollageTransform();
+            };
+
+            collage.addEventListener('mousedown', (e) => onStart(e.clientX));
+            window.addEventListener('mousemove', (e) => onMove(e.clientX));
+            window.addEventListener('mouseup', onEnd);
+
+            collage.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
+            collage.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
+            collage.addEventListener('touchend', onEnd);
+
+            updateCollageTransform();
+        })();
+
+        // Initial Render
+        syncAllViews();
+    </script>
+</body>
+</html>
